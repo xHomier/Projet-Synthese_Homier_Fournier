@@ -26,7 +26,4 @@
 			"migrations_dir": "migrations"
 		}
 	]
-	// Optionnel (mot de passe oublié) :
-	//   npx wrangler secret put SMTP2GO_API_KEY
-	//   et "vars": { "MAIL_SENDER": "noreply@votre-domaine.ca" }
 }

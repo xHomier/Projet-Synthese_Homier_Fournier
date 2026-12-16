@@ -10,7 +10,6 @@ import { hashPassword, verifyPassword, randomToken } from "./crypto.js";
 
 const SESSION_COOKIE = "ma_session";
 const SESSION_TTL_S = 60 * 60 * 24 * 30; // 30 jours
-const RESET_TTL_S = 60 * 60; // 1 heure
 const MAX_BODY_BYTES = 3 * 1024 * 1024;
 const PAGE_SIZE = 5;
 
@@ -136,68 +135,6 @@ async function me(request, env) {
     return json({ user: user || null, database: Boolean(env.DB) });
 }
 
-// ---------------------------------------------------------------- Mot de passe oublié
-
-async function forgotPassword(request, env) {
-    const db = requireDb(env);
-    if (!env.SMTP2GO_API_KEY || !env.MAIL_SENDER) {
-        throw new HttpError(503, "L'envoi de courriels n'est pas configuré sur ce serveur.");
-    }
-    const { username } = await readJson(request);
-    const user = typeof username === "string"
-        ? await db.prepare("SELECT id, username, mail FROM users WHERE username = ?").bind(username).first()
-        : null;
-    // Réponse identique que l'utilisateur existe ou non.
-    if (user) {
-        const token = randomToken();
-        const now = Math.floor(Date.now() / 1000);
-        await db.batch([
-            db.prepare("DELETE FROM password_resets WHERE user_id = ? OR expires_at <= ?").bind(user.id, now),
-            db.prepare("INSERT INTO password_resets (token, user_id, expires_at) VALUES (?, ?, ?)").bind(token, user.id, now + RESET_TTL_S)
-        ]);
-        const resetUrl = `${new URL(request.url).origin}/forgotpwd?token=${token}`;
-        const res = await fetch("https://api.smtp2go.com/v3/email/send", {
-            method: "POST",
-            headers: { "content-type": "application/json", "X-Smtp2go-Api-Key": env.SMTP2GO_API_KEY },
-            body: JSON.stringify({
-                sender: env.MAIL_SENDER,
-                to: [user.mail],
-                subject: "M.A. Simulation | Réinitialisation du mot de passe",
-                text_body: `Bonjour ${user.username},\n\nPour changer votre mot de passe, suivez ce lien (valide 1 heure) :\n${resetUrl}\n\nSi vous n'avez rien demandé, ignorez ce courriel.`
-            })
-        });
-        if (!res.ok) throw new HttpError(502, "L'envoi du courriel a échoué, veuillez réessayer plus tard.");
-    }
-    return json({ ok: true });
-}
-
-async function findReset(db, token) {
-    if (typeof token !== "string" || !token) return null;
-    return db.prepare(
-        "SELECT password_resets.user_id, users.username FROM password_resets JOIN users ON users.id = password_resets.user_id WHERE token = ? AND expires_at > ?"
-    ).bind(token, Math.floor(Date.now() / 1000)).first();
-}
-
-async function checkReset(request, env) {
-    const db = requireDb(env);
-    const reset = await findReset(db, new URL(request.url).searchParams.get("token"));
-    return json(reset ? { valid: true, username: reset.username } : { valid: false });
-}
-
-async function resetPassword(request, env) {
-    const db = requireDb(env);
-    const { token, password } = await readJson(request);
-    const reset = await findReset(db, token);
-    if (!reset) throw new HttpError(400, "Ce lien de réinitialisation est invalide ou expiré.");
-    validatePassword(password);
-    await db.batch([
-        db.prepare("UPDATE users SET password = ? WHERE id = ?").bind(await hashPassword(password), reset.user_id),
-        db.prepare("DELETE FROM password_resets WHERE user_id = ?").bind(reset.user_id),
-        db.prepare("DELETE FROM sessions WHERE user_id = ?").bind(reset.user_id)
-    ]);
-    return json({ ok: true });
-}
-
 // ---------------------------------------------------------------- Simulation
 
 async function runSimulation(request) {
@@ -279,9 +216,6 @@ const routes = {
     "POST /api/signup": signup,
     "POST /api/login": login,
     "POST /api/logout": logout,
-    "POST /api/password/forgot": forgotPassword,
-    "GET /api/password/check": checkReset,
-    "POST /api/password/reset": resetPassword,
     "POST /api/simulate": runSimulation,
     "POST /api/layouts": saveLayout,
     "GET /api/leaderboard": leaderboard,

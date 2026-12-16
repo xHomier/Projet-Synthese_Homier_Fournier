@@ -59,11 +59,7 @@ npm run deploy
 
    > Sans base D1, le site fonctionne quand même en mode invité (création + simulation 3D); seuls les comptes et le classement sont désactivés.
 
-   > Optionnel, pour « Mot de passe oublié » : ajouter `"vars": { "MAIL_SENDER": "noreply@votre-domaine.ca" }` dans `wrangler.jsonc` et la clé SMTP2GO comme secret :
-
-```bash
-npx wrangler secret put SMTP2GO_API_KEY
-```
+   > Aucun courriel n'est envoyé par le site : pour un mot de passe oublié ou toute modification de compte, les utilisateurs écrivent à info@xhomier.com.
 
    > Tests du moteur de simulation : `npm test`
 

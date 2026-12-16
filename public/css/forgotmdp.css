@@ -249,3 +249,19 @@ h2 {
     background-color: #4888ff;
     transition: all 0.5s;
 }
+
+/* Contact par courriel - version Cloudflare */
+
+.mdp-mail {
+    color: #5b94ff;
+}
+
+a.mdp-button {
+    height: auto;
+    padding: 10px 7%;
+    box-sizing: border-box;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
