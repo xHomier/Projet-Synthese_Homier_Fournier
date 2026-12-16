@@ -3,6 +3,7 @@
 //  Auteur: Alexandre Homier
 //  Description: Informations de connection BD.
 //  Date: 25 mai 2022
-define("DB_HOST", "pgsql:host=kashin.db.elephantsql.com;dbname=dxfxqkjz");
-define("DB_USER", "dxfxqkjz");
-define("DB_PASS", "BkDr3e1H_Zu9KJ3KmLTJnMLD8QpZLEhn");
+// Les informations de connexion ne sont plus dans le code : définir les variables d'environnement.
+define("DB_HOST", getenv("DB_HOST") ?: "");
+define("DB_USER", getenv("DB_USER") ?: "");
+define("DB_PASS", getenv("DB_PASS") ?: "");

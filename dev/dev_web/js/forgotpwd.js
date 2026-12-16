@@ -45,7 +45,9 @@ function sendToSMTP(username, info) {
 
 function createJSONForMail(username, response) {
     return JSON.stringify({
-        'api_key': "api-0CACA2F6B50F11EC8134F23C91C88F4E",
+        // Clé retirée : une clé API ne doit jamais être dans le code client.
+        // (La version Cloudflare envoie le courriel depuis le Worker.)
+        'api_key': "",
         'sender': "e.ahomier@etu.cvm.qc.ca",
         'to': [
             `${response.email}`
