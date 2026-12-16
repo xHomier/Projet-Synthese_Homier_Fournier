@@ -6,6 +6,16 @@
 	"observability": {
 		"enabled": true
 	},
+	// Le site est servi uniquement sur masimulation.xhomier.com
+	// (la zone xhomier.com doit être dans le même compte Cloudflare).
+	"routes": [
+		{
+			"pattern": "masimulation.xhomier.com",
+			"custom_domain": true
+		}
+	],
+	"workers_dev": false,
+	"preview_urls": false,
 	// Pages HTML, CSS, JS, images et objets 3D (anciennement servis par Apache/WAMP)
 	"assets": {
 		"directory": "./public",
