@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ma-simulation",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+
+  // Pages HTML, CSS, JS, images et objets 3D (anciennement servis par Apache/WAMP)
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+
+  // Base de données (comptes, plans sauvegardés, classement).
+  // 1) npx wrangler d1 create ma-simulation
+  // 2) Copier le "database_id" retourné ci-dessous
+  // 3) npm run db:migrate:remote
+  // Sans base, le site fonctionne quand même en mode invité.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ma-simulation",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+
+  // Optionnel (mot de passe oublié) :
+  //   npx wrangler secret put SMTP2GO_API_KEY
+  //   et "vars": { "MAIL_SENDER": "noreply@votre-domaine.ca" }
+}

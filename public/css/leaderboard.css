@@ -1,0 +1,307 @@
+/*
+Nom fichier: leaderboard.css
+Auteur: Alexandre Homier
+Description: Style CSS pour la page leaderboard.php
+Date: 25 mai 2022
+*/
+
+* {
+    margin: 0px;
+    padding: 0px;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    scroll-behavior: smooth;
+    background-color: #1e1e1e;
+}
+
+h2 {
+    display: inline-flex;
+}
+
+h3 {
+    display: inline-flex;
+}
+
+h4 {
+    color: #ffffff;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.background {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* lb */
+
+.lb-container {
+    width: 35%;
+    height: 80%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: column;
+    -webkit-box-shadow: 0px 0px 15px 0px #000000;
+    box-shadow: 0px 0px 15px 0px #000000;
+}
+
+.lb-title {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 5% 0%;
+    color: #ffffff;
+    font-family: 'Hind Siliguri', sans-serif;
+    font-size: 1.8rem;
+}
+
+.lb-period {
+    width: 36%;
+    height: 6%;
+    background-color: #333333;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-radius: 25px;
+    border: 1px solid #444444;
+    z-index: 1;
+    position: relative;
+}
+
+.lb-period-day {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 48%;
+    height: 95%;
+    z-index: 3;
+}
+
+.lb-period-all {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 48%;
+    height: 95%;
+    z-index: 3;
+}
+
+.lb-period-moving-div {
+    z-index: 2;
+    width: 48%;
+    height: 95%;
+    position: absolute;
+    display: inline-flex;
+    left: 1%;
+    -webkit-box-shadow: -2px 2px 3px 0px rgba(17, 17, 17, 0.55);
+    box-shadow: -2px 2px 3px 0px rgba(17, 17, 17, 0.55);
+    background-color: #1e1e1e;
+    border-radius: 25px;
+}
+
+.lb-score {
+    width: 75%;
+    height: 60%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 5%;
+}
+
+.lb-score-item {
+    width: 80%;
+    height: 10%;
+    display: none;
+    justify-content: space-between;
+    margin-top: 5%;
+    align-items: center;
+    border-left: #444444 solid 1px;
+    background-color: #2c2c2c;
+    border-radius: 30px;
+}
+
+.lb-score-left-container {
+    width: 30%;
+    height: 100%;
+    display: inline-flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.lb-score-right-container {
+    width: 30%;
+    height: 100%;
+    display: inline-flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.lb-score-number {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.2rem;
+    padding: 10%;
+    border-radius: 50%;
+}
+
+.lb-score-name {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+}
+
+.lb-score-import {
+    width: 30px;
+    height: 30px;
+    background-color: #444444;
+    border-radius: 50%;
+    border: 1px solid #555555;
+    background-image: url("../media/img/leaderboard/import.png");
+    background-size: 50%;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.lb-score-upvote {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+
+.lb-score-vote {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.9rem;
+}
+
+
+/* Error msg */
+
+.error-container {
+    width: 60%;
+    height: 10%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    margin-left: -30%;
+    background-color: rgba(255, 0, 0, 0.349);
+    border: solid red 3px;
+    border-radius: 10px;
+}
+
+.error-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.5rem;
+    color: red;
+}
+
+
+/* page */
+
+.page-container {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 80%;
+    left: 62%;
+}
+
+.page-arrow-container {
+    width: 100%;
+    height: 50%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.page-arrow-left {
+    width: 50%;
+    height: 100%;
+    background-image: url('../media/img/leaderboard/arrow-left.png');
+    background-size: 80%;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.page-arrow-left:hover {
+    background-image: url('../media/img/leaderboard/arrow-left-hover.png');
+}
+
+.page-arrow-right {
+    width: 50%;
+    height: 100%;
+    background-image: url('../media/img/leaderboard/arrow-right.png');
+    background-size: 80%;
+    background-position: center;
+    background-repeat: no-repeat;
+    cursor: pointer;
+}
+
+.page-arrow-right:hover {
+    background-image: url('../media/img/leaderboard/arrow-right-hover.png');
+}
+
+/* Navigation et messages - ajout version Cloudflare */
+
+.lb-nav {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.lb-nav-button {
+    font-family: Arial, sans-serif;
+    font-size: 0.9rem;
+    color: #ffffff;
+    background-color: #2e2e2e;
+    border: #959595 solid 1px;
+    border-radius: 5px;
+    padding: 6px 12px;
+    text-decoration: none;
+}
+
+.lb-nav-button:hover {
+    background-color: #444444;
+}
+
+.lb-empty {
+    color: #bdbdbd;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 10px 20px;
+}
